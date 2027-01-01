@@ -1,0 +1,62 @@
+name: Create DevOps Directory Structure
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  create-directories:
+    name: Build Project Directory Structure
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Create Project Directories
+        run: |
+          mkdir -p docs/decisions
+          mkdir -p docs/runbooks
+
+          mkdir -p terraform/modules
+          mkdir -p terraform/environments/dev
+          mkdir -p terraform/environments/staging
+          mkdir -p terraform/environments/prod
+
+          mkdir -p ansible/playbooks
+          mkdir -p ansible/roles
+          mkdir -p ansible/inventories
+
+          mkdir -p kubernetes/base
+          mkdir -p kubernetes/overlays
+          mkdir -p kubernetes/gpu-operator
+          mkdir -p kubernetes/monitoring
+
+          mkdir -p observability/dashboards
+
+          mkdir -p scripts/dora-metrics
+
+          mkdir -p examples/sample-app
+
+      - name: Add Placeholder Files
+        run: |
+          find docs terraform ansible kubernetes observability scripts examples \
+          -type d -empty -exec touch {}/.gitkeep \;
+
+          touch terraform/README.md
+
+      - name: Commit Directory Structure
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add .
+
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: establish enterprise DevOps directory structure"
+            git push
+          else
+            echo "Directory structure already exists."
+          fi
