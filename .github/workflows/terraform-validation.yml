@@ -25,9 +25,11 @@ jobs:
     name: Validate Terraform Configuration
     runs-on: ubuntu-latest
 
-    defaults:
-      run:
-        working-directory: terraform
+    strategy:
+      matrix:
+        working-directory:
+          - terraform
+          - terraform/environments/dev
 
     steps:
       - name: Checkout Repository
@@ -39,10 +41,12 @@ jobs:
           terraform_version: "1.11.4"
 
       - name: Check Terraform Formatting
-        run: terraform fmt -check -recursive
+        run: terraform fmt -check -recursive terraform
 
       - name: Initialize Terraform
+        working-directory: ${{ matrix.working-directory }}
         run: terraform init -backend=false
 
       - name: Validate Terraform
+        working-directory: ${{ matrix.working-directory }}
         run: terraform validate
