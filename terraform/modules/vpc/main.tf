@@ -46,3 +46,15 @@ resource "aws_subnet" "private" {
     ManagedBy   = "Terraform"
   }
 }
+
+# Internet Gateway
+
+resource "aws_internet_gateway" "main" {
+  vpc_id = aws_vpc.main.id
+
+  tags = {
+    Name        = "${var.name}-igw"
+    Environment = var.environment
+    ManagedBy   = "Terraform"
+  }
+}
