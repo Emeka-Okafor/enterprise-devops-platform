@@ -3,7 +3,7 @@
 module "infrastructure" {
   source = "../../"
 
-  environment  = "dev"
-  aws_region   = "us-east-1"
-  project_name = "enterprise-devops-platform"
+  environment  = var.environment
+  aws_region   = var.aws_region
+  project_name = var.project_name
 }
