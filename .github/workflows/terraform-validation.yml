@@ -31,6 +31,7 @@ jobs:
           - terraform
           - terraform/environments/dev
           - terraform/environments/staging
+          - terraform/environments/prod
 
     steps:
       - name: Checkout Repository
