@@ -30,6 +30,7 @@ jobs:
         working-directory:
           - terraform
           - terraform/environments/dev
+          - terraform/environments/staging
 
     steps:
       - name: Checkout Repository
