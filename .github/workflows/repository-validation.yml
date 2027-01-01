@@ -1,0 +1,85 @@
+```yaml
+name: Repository Validation
+
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-repository:
+    name: Validate Repository Structure
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Check Required Directories
+        run: |
+          directories=(
+            "docs"
+            "docs/decisions"
+            "docs/runbooks"
+            "terraform/modules"
+            "terraform/environments/dev"
+            "terraform/environments/staging"
+            "terraform/environments/prod"
+            "ansible/playbooks"
+            "ansible/roles"
+            "ansible/inventories"
+            "kubernetes/base"
+            "kubernetes/overlays"
+            "kubernetes/gpu-operator"
+            "kubernetes/monitoring"
+            "observability/dashboards"
+            "scripts/dora-metrics"
+            "examples/sample-app"
+          )
+
+          for directory in "${directories[@]}"; do
+            if [ -d "$directory" ]; then
+              echo "PASS: $directory exists"
+            else
+              echo "FAIL: $directory is missing"
+              exit 1
+            fi
+          done
+
+      - name: Check Required Documentation
+        run: |
+          files=(
+            "README.md"
+            "docs/architecture.md"
+            "docs/decisions/0001-record-architecture-decisions.md"
+            "docs/runbooks/README.md"
+            "terraform/README.md"
+            "ansible/README.md"
+            "kubernetes/README.md"
+            "observability/README.md"
+            "scripts/dora-metrics/README.md"
+            "examples/sample-app/README.md"
+          )
+
+          for file in "${files[@]}"; do
+            if [ -f "$file" ]; then
+              echo "PASS: $file exists"
+            else
+              echo "FAIL: $file is missing"
+              exit 1
+            fi
+          done
+
+      - name: Validation Summary
+        run: |
+          echo "Repository structure validation completed successfully."
+```
