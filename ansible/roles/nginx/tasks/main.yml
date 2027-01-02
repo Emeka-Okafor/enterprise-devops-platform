@@ -16,17 +16,8 @@
     owner: root
     group: root
     mode: "0644"
-   - name: Deploy Nginx configuration template
-  ansible.builtin.template:
-    src: nginx.conf.j2
-    dest: /etc/nginx/sites-available/default
-    owner: root
-    group: root
-    mode: "0644"
   notify:
-    - Validate Nginx configuration
     - Restart Nginx
-  notify: Restart Nginx
 
 - name: Ensure Nginx is running and enabled
   ansible.builtin.service:
