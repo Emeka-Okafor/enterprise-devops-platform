@@ -6,11 +6,11 @@
 
 - name: Install Nginx
   ansible.builtin.apt:
-    name: nginx
+    name: "{{ nginx_package_name }}"
     state: present
 
 - name: Ensure Nginx is running and enabled
   ansible.builtin.service:
-    name: nginx
-    state: started
-    enabled: true
+    name: "{{ nginx_service_name }}"
+    state: "{{ nginx_service_state }}"
+    enabled: "{{ nginx_service_enabled }}"
