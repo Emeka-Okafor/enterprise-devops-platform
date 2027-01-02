@@ -47,11 +47,15 @@ variable "ami_id" {
   type        = string
 }
 
-variable "security_group_ids" {
-  description = "Security groups attached to EC2 instances"
-  type        = list(string)
+variable "vpc_id" {
+  description = "VPC ID where EC2 instances will be deployed"
+  type        = string
 }
 
+variable "alb_security_group_id" {
+  description = "Security group ID of the Application Load Balancer"
+  type        = string
+}
 variable "user_data" {
   description = "Bootstrap script for EC2 instances"
   type        = string
