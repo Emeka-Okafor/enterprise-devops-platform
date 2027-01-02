@@ -37,6 +37,13 @@ jobs:
       - name: Install Ansible
         run: pip install ansible
 
+      - name: Install Ansible Lint
+        run: pip install ansible-lint
+
+      - name: Run Ansible Lint
+        working-directory: ansible
+        run: ansible-lint playbooks/webserver.yml
+
       - name: Validate Development Inventory
         working-directory: ansible
         run: ansible-inventory -i inventories/dev/hosts --list
