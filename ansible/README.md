@@ -2,34 +2,91 @@
 
 ## Overview
 
-This directory contains the Ansible configuration management implementation for the Enterprise DevOps Platform.
+This directory contains Ansible automation for configuring and managing application servers across development, staging and production environments.
 
-Ansible will automate server configuration, software installation, application dependencies, and infrastructure maintenance.
-
-## Directory Structure
+## Project Structure
 
 ```text
 ansible/
-├── playbooks/
-├── roles/
+├── ansible.cfg
 ├── inventories/
-└── README.md
+│   ├── dev/
+│   ├── staging/
+│   └── prod/
+├── playbooks/
+│   └── webserver.yml
+└── roles/
+    ├── common/
+    │   ├── defaults/
+    │   └── tasks/
+    └── nginx/
+        ├── defaults/
+        ├── handlers/
+        ├── tasks/
+        └── templates/
 ```
 
-## Planned Capabilities
+## Ansible Roles
 
-- Automated server configuration.
-- Linux system administration.
-- Docker installation and configuration.
-- Security hardening.
-- Application dependency management.
-- Reusable Ansible roles.
-- Environment-specific inventories.
+### Common Role
+Installs essential server utilities:
 
-## Automation
+- Git
+- Curl
+- Unzip
+- Wget
 
-Ansible playbooks will be integrated with GitHub Actions where appropriate to support repeatable configuration management.
+### Nginx Role
+
+Automates:
+
+- Nginx installation.
+- Nginx service management.
+- Dynamic configuration using Jinja2 templates.
+- Configuration validation.
+- Automatic service restart when configuration changes.
+
+## Environments
+
+The project supports three environments:
+
+- Development
+- Staging
+- Production
+
+Each environment has its own inventory and web server variables.
+
+## Running the Playbook
+
+Development:
+
+```bash
+ansible-playbook -i inventories/dev/hosts playbooks/webserver.yml
+```
+
+Staging:
+
+```bash
+ansible-playbook -i inventories/staging/hosts playbooks/webserver.yml
+```
+
+Production:
+
+```bash
+ansible-playbook -i inventories/prod/hosts playbooks/webserver.yml
+```
+
+These commands require configured server addresses and SSH access.
+
+## Automation Validation
+
+GitHub Actions automatically validates:
+
+- Development inventory.
+- Staging inventory.
+- Production inventory.
+- Ansible playbook syntax.
 
 ## Security
 
-Sensitive information will be protected using Ansible Vault and secure secrets management.
+Production deployments should use SSH keys, restricted access and Ansible Vault for sensitive information.
