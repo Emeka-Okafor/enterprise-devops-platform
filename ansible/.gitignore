@@ -11,5 +11,5 @@ id_rsa
 id_ed25519
 
 # Sensitive variable files
-vault.yml
-vault.yaml
+# Allow the encrypted Ansible Vault file
+!group_vars/all/vault.yml
