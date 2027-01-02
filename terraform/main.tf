@@ -14,8 +14,8 @@ module "alb" {
   name        = "edp-${var.environment}-alb"
   environment = var.environment
 
-  vpc_id             = module.vpc.vpc_id
-private_subnet_ids = module.vpc.private_subnet_ids
+  vpc_id            = module.vpc.vpc_id
+  public_subnet_ids = module.vpc.public_subnet_ids
 
   target_port       = 80
   health_check_path = "/"
@@ -30,7 +30,7 @@ module "asg" {
   environment = var.environment
 
   # VPC Configuration
-  vpc_id            = module.vpc.vpc_id
+  vpc_id             = module.vpc.vpc_id
   private_subnet_ids = module.vpc.private_subnet_ids
 
   # Application Load Balancer Configuration
