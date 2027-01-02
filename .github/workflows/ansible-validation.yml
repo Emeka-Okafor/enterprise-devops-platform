@@ -37,6 +37,18 @@ jobs:
       - name: Install Ansible
         run: pip install ansible
 
+      - name: Validate Development Inventory
+        working-directory: ansible
+        run: ansible-inventory -i inventories/dev/hosts --list
+
+      - name: Validate Staging Inventory
+        working-directory: ansible
+        run: ansible-inventory -i inventories/staging/hosts --list
+
+      - name: Validate Production Inventory
+        working-directory: ansible
+        run: ansible-inventory -i inventories/prod/hosts --list
+
       - name: Check Ansible Playbook Syntax
         working-directory: ansible
         run: ansible-playbook --syntax-check playbooks/webserver.yml
