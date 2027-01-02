@@ -1,11 +1,7 @@
 ---
 - name: Install common server packages
   ansible.builtin.apt:
-    name:
-      - curl
-      - git
-      - unzip
-      - wget
+    name: "{{ common_packages }}"
     state: present
     update_cache: true
     cache_valid_time: 3600
