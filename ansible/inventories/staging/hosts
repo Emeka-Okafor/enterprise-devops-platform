@@ -1,0 +1,8 @@
+[webservers]
+# Staging web servers will be added here
+
+[appservers]
+# Staging application servers will be added here
+
+[all:vars]
+ansible_user=ubuntu
