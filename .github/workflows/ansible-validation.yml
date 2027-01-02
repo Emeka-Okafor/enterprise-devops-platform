@@ -1,0 +1,42 @@
+name: Ansible Validation
+
+"on":
+  push:
+    branches:
+      - main
+    paths:
+      - "ansible/**"
+      - ".github/workflows/ansible-validation.yml"
+
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "ansible/**"
+      - ".github/workflows/ansible-validation.yml"
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ansible-validation:
+    name: Validate Ansible Configuration
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set Up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Install Ansible
+        run: pip install ansible
+
+      - name: Check Ansible Playbook Syntax
+        working-directory: ansible
+        run: ansible-playbook --syntax-check playbooks/webserver.yml
