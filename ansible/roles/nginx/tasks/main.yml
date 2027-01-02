@@ -16,7 +16,7 @@
     owner: root
     group: root
     mode: "0644"
-    notify:
+  notify:
     - Validate Nginx configuration
     - Restart Nginx
 
