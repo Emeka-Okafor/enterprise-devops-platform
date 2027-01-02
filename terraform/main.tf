@@ -14,7 +14,7 @@ module "alb" {
   name        = "edp-${var.environment}-alb"
   environment = var.environment
 
-  vpc_id = module.vpc.vpc_id
+  vpc_id            = module.vpc.vpc_id
 
   public_subnet_ids = module.vpc.public_subnet_ids
 
