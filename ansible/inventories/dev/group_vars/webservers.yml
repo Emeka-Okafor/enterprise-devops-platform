@@ -1,0 +1,11 @@
+---
+nginx_server_name: dev.enterprise.local
+
+nginx_service_state: started
+nginx_service_enabled: true
+
+common_packages:
+  - curl
+  - git
+  - unzip
+  - wget
