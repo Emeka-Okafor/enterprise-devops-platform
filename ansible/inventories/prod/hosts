@@ -1,0 +1,8 @@
+[webservers]
+# Production web servers will be added here
+
+[appservers]
+# Production application servers will be added here
+
+[all:vars]
+ansible_user=ubuntu
