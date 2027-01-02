@@ -1,0 +1,15 @@
+# Ansible retry files
+*.retry
+
+# Ansible Vault password files
+.vault_pass
+vault-password.txt
+
+# SSH private keys
+*.pem
+id_rsa
+id_ed25519
+
+# Sensitive variable files
+vault.yml
+vault.yaml
