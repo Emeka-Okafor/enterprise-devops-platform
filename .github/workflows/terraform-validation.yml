@@ -29,6 +29,7 @@ jobs:
       matrix:
         working-directory:
           - terraform
+          - terraform/bootstrap
           - terraform/environments/dev
           - terraform/environments/staging
           - terraform/environments/prod
