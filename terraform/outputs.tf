@@ -65,3 +65,30 @@ output "private_route_table_id" {
   description = "ID of the private route table"
   value       = module.vpc.private_route_table_id
 }
+
+# Application Load Balancer Outputs
+
+output "alb_id" {
+  description = "ID of the Application Load Balancer"
+  value       = module.alb.alb_id
+}
+
+output "alb_arn" {
+  description = "ARN of the Application Load Balancer"
+  value       = module.alb.alb_arn
+}
+
+output "alb_dns_name" {
+  description = "DNS name of the Application Load Balancer"
+  value       = module.alb.alb_dns_name
+}
+
+output "alb_security_group_id" {
+  description = "Security group ID of the ALB"
+  value       = module.alb.alb_security_group_id
+}
+
+output "target_group_arn" {
+  description = "ARN of the ALB target group"
+  value       = module.alb.target_group_arn
+}
