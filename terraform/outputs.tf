@@ -92,3 +92,25 @@ output "target_group_arn" {
   description = "ARN of the ALB target group"
   value       = module.alb.target_group_arn
 }
+
+# Auto Scaling Group Outputs
+
+output "autoscaling_group_id" {
+  description = "ID of the Auto Scaling Group"
+  value       = module.asg.autoscaling_group_id
+}
+
+output "autoscaling_group_name" {
+  description = "Name of the Auto Scaling Group"
+  value       = module.asg.autoscaling_group_name
+}
+
+output "launch_template_id" {
+  description = "ID of the EC2 Launch Template"
+  value       = module.asg.launch_template_id
+}
+
+output "instance_security_group_id" {
+  description = "Security group ID attached to EC2 instances"
+  value       = module.asg.instance_security_group_id
+}
