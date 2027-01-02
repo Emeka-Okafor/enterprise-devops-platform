@@ -25,4 +25,9 @@ variable "project_name" {
   default     = "enterprise-devops-platform"
 }
 
+variable "ami_id" {
+  description = "Amazon Linux AMI ID for EC2 instances"
+  type        = string
+}
+
 
