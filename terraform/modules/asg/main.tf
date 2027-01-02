@@ -1,3 +1,33 @@
+# EC2 Instance Security Group
+
+resource "aws_security_group" "instance" {
+  name        = "${var.name}-instance-sg"
+  description = "Allow HTTP traffic from the ALB to EC2 instances"
+  vpc_id      = var.vpc_id
+
+  ingress {
+    description     = "Allow HTTP traffic from ALB"
+    from_port       = 80
+    to_port         = 80
+    protocol        = "tcp"
+    security_groups = [var.alb_security_group_id]
+  }
+
+  egress {
+    description = "Allow outbound traffic"
+    from_port   = 0
+    to_port     = 0
+    protocol    = "-1"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+
+  tags = {
+    Name        = "${var.name}-instance-sg"
+    Environment = var.environment
+    ManagedBy   = "Terraform"
+  }
+}
+
 # EC2 Launch Template
 
 resource "aws_launch_template" "main" {
@@ -5,7 +35,7 @@ resource "aws_launch_template" "main" {
   image_id      = var.ami_id
   instance_type = var.instance_type
 
-  vpc_security_group_ids = var.security_group_ids
+  vpc_security_group_ids = [aws_security_group.instance.id]
 
   user_data = var.user_data != "" ? base64encode(var.user_data) : null
 
